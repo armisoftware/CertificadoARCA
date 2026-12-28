@@ -1,0 +1,11 @@
+bin/
+obj/
+publicar/
+*.key
+*.crt
+*.csr
+*.cer
+*.pem
+*.pfx
+FE_NT/
+estructura_paginas/
