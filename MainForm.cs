@@ -206,7 +206,7 @@ namespace CertificadoARCA
                 using (var d = new OpenFileDialog { Filter = "Certificados|*.crt;*.cer;*.pem|Todos|*.*" })
                     if (d.ShowDialog(this) == DialogResult.OK) { LeerPantalla(); AceptarCertificado(d.FileName, false); }
             }));
-            lateral.Controls.Add(Boton("Atrás", () => navegador.Atras()));
+            lateral.Controls.Add(Boton("Página anterior de ARCA", () => navegador.Atras()));
             lateral.Controls.Add(Boton("Ir al ingreso de ARCA", () => navegador.Ir(Navegador.UrlLogin)));
             lateral.Controls.Add(btnVer = Boton("Ir a ver certificado", () => navegador.Ir(Navegador.UrlVerCertificado)));
             lateral.Controls.Add(Boton("Guardar estructura de la página", async () => await Intentar(async () =>
@@ -214,10 +214,18 @@ namespace CertificadoARCA
                 LeerPantalla();
                 await navegador.GuardarEstructuraAsync(Path.Combine(datos.Carpeta, "estructura_paginas"));
             })));
-            lateral.Controls.Add(Boton("Siguiente", () => pasos.SelectedIndex = 3));
+
+            // Navegación del asistente, siempre visible al pie de la columna.
+            var pie = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true, WrapContents = false, Padding = new Padding(16, 6, 6, 10) };
+            pie.Controls.Add(Boton("Atrás", () => pasos.SelectedIndex = 1));
+            pie.Controls.Add(Boton("Siguiente", () => pasos.SelectedIndex = 3));
+            var columna = new Panel { Dock = DockStyle.Left, Width = lateral.Width };
+            lateral.Dock = DockStyle.Fill;
+            columna.Controls.Add(lateral);
+            columna.Controls.Add(pie);
 
             pagina.Controls.Add(navegador);
-            pagina.Controls.Add(lateral);
+            pagina.Controls.Add(columna);
             return pagina;
         }
 
