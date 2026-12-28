@@ -1,5 +1,9 @@
 # CertificadoARCA
 
+> **Versión preliminar.** La generación de la clave y del pedido, la firma y la conexión con el servidor de
+> prueba están verificadas. La carga automática del `.csr` y la captura del `.crt` en la web de ARCA todavía
+> no se probaron con clave fiscal.
+
 Asistente para obtener el certificado de facturación electrónica de ARCA.
 
 ## Compilar
@@ -20,3 +24,7 @@ La clave fiscal se ingresa en la página de ARCA: el programa no la lee ni la gu
 borra la sesión.
 
 No subir al repositorio archivos .key, .crt, .csr ni las páginas guardadas.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
