@@ -6,6 +6,11 @@
 
 Asistente para obtener el certificado de facturación electrónica de ARCA.
 
+## Descargar
+
+**[CertificadoARCA.zip](https://github.com/armisoftware/CertificadoARCA/raw/main/CertificadoARCA.zip)** — descomprimir y ejecutar `CertificadoARCA.exe`; no se instala.
+Windows puede avisar que no reconoce el programa porque el ejecutable no está firmado.
+
 ## Compilar
 
     dotnet publish -c Release -o publicar
