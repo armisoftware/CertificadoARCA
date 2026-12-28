@@ -43,6 +43,8 @@ namespace CertificadoARCA
         public DateTime Hasta;
         public string Sujeto = "";
         public string Emisor = "";
+        /// <summary>El ambiente lo determina quien lo emitió: la autoridad de prueba se llama «Computadores Test».</summary>
+        public bool DeProduccion => Emisor.IndexOf("Test", StringComparison.OrdinalIgnoreCase) < 0;
         public bool Vigente => DateTime.Now >= Desde && DateTime.Now <= Hasta;
         public bool Ok => CorrespondeAClave && CorrespondeACuit && Vigente;
     }
