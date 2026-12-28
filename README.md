@@ -10,6 +10,8 @@ Asistente para obtener el certificado de facturación electrónica de ARCA.
 
     dotnet publish -c Release -o publicar
 
+Para distribuirlo alcanza con `publicar\CertificadoARCA.exe`: las bibliotecas van dentro.
+
 Requiere .NET SDK 8. La aplicación corre sobre .NET Framework 4.8 (32 bits) y WebView2.
 
 ## Qué hace

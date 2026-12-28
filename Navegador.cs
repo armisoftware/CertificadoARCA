@@ -32,6 +32,7 @@ namespace CertificadoARCA
             if (entorno != null) return;
             var datos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                                      "CertificadoARCA", "webview");
+            CoreWebView2Environment.SetLoaderDllFolderPath(Program.CarpetaNativa());
             entorno = await CoreWebView2Environment.CreateAsync(null, datos);
             var vista = await NuevaPestaniaAsync();
             vista.CoreWebView2.Navigate(UrlLogin);
